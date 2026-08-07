@@ -1,0 +1,28 @@
+{
+  "name": "contractDataManager",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],  
+  "scripts": {
+    "hardhat:node": "cd packages/contract && pnpm hardhat node",
+    "hardhat:deploylocal": "cd packages/contract && pnpm hardhat run scripts/deployUandVault.ts --network localhost",
+    "hardhat:tx": "cd packages/contract && node scripts/handleDeposit.ts",
+    "nest:start": "cd packages/nest && nest start",
+    "nest:watch": "cd packages/nest && nest start --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.17.0",
+      "onFail": "download"
+    }
+  },
+  "type": "module"
+}

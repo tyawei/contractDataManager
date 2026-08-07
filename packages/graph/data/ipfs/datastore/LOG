@@ -1,0 +1,54 @@
+=============== Jul 27, 2026 (UTC) ===============
+05:00:10.037742 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+05:00:10.097654 db@open opening
+05:00:10.130935 version@stat F·[] S·0B[] Sc·[]
+05:00:10.192841 db@janitor F·2 G·0
+05:00:10.195795 db@open done T·91.405136ms
+05:00:12.756826 db@close closing
+05:00:12.763701 db@close done T·6.853228ms
+=============== Jul 27, 2026 (UTC) ===============
+05:00:12.909369 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+05:00:12.952923 version@stat F·[] S·0B[] Sc·[]
+05:00:12.956833 db@open opening
+05:00:12.970659 journal@recovery F·1
+05:00:12.982637 journal@recovery recovering @1
+05:00:13.017887 memdb@flush created L0@2 N·12 S·1KiB "/pi..OTY,v10":"/pr..crQ,v12"
+05:00:13.025804 version@stat F·[1] S·1KiB[1KiB] Sc·[0.25]
+05:00:13.125726 db@janitor F·3 G·0
+05:00:13.134631 db@open done T·175.802635ms
+05:00:13.368316 db@close closing
+05:00:13.376251 db@close done T·7.923504ms
+=============== Jul 27, 2026 (UTC) ===============
+05:00:14.100714 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+05:00:14.176997 version@stat F·[1] S·1KiB[1KiB] Sc·[0.25]
+05:00:14.181540 db@open opening
+05:00:14.213329 journal@recovery F·1
+05:00:14.225661 journal@recovery recovering @3
+05:00:14.269135 memdb@flush created L0@5 N·6 S·1KiB "/F5..X7Q,v19":"/pi..rty,v14"
+05:00:14.320787 version@stat F·[2] S·2KiB[2KiB] Sc·[0.50]
+05:00:14.403658 db@janitor F·4 G·0
+05:00:14.405075 db@open done T·218.90643ms
+05:00:14.492188 db@close closing
+05:00:14.498461 db@close done T·6.222024ms
+=============== Jul 27, 2026 (UTC) ===============
+05:00:14.907698 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+05:00:14.922103 version@stat F·[2] S·2KiB[2KiB] Sc·[0.50]
+05:00:14.923650 db@open opening
+05:00:14.926859 journal@recovery F·1
+05:00:14.928181 journal@recovery recovering @6
+05:00:14.936831 version@stat F·[2] S·2KiB[2KiB] Sc·[0.50]
+05:00:14.999086 db@janitor F·4 G·0
+05:00:15.000461 db@open done T·75.711661ms
+05:00:15.062523 db@close closing
+05:00:15.065824 db@close done T·3.264238ms
+=============== Jul 27, 2026 (UTC) ===============
+05:00:15.473742 log@legend F·NumFile S·FileSize N·Entry C·BadEntry B·BadBlock Ke·KeyError D·DroppedEntry L·Level Q·SeqNum T·TimeElapsed
+05:00:15.500305 version@stat F·[2] S·2KiB[2KiB] Sc·[0.50]
+05:00:15.502237 db@open opening
+05:00:15.506588 journal@recovery F·1
+05:00:15.508201 journal@recovery recovering @8
+05:00:15.518144 version@stat F·[2] S·2KiB[2KiB] Sc·[0.50]
+05:00:15.569378 db@janitor F·4 G·0
+05:00:15.570670 db@open done T·67.230266ms
+14:21:17.922631 db@close closing
+14:21:17.933077 db@close done T·10.506673ms

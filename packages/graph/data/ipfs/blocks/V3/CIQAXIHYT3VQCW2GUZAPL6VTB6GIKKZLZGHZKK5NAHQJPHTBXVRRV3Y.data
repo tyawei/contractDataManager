@@ -1,0 +1,34 @@
+
+ôìdataSources:
+  - kind: ethereum
+    mapping:
+      abis:
+        - file:
+            /: /ipfs/QmRdLMGMipMC3475sK7ugeZKooXvWpwqvsQKFPrY6r9Frh
+          name: UToken
+      apiVersion: 0.0.9
+      entities:
+        - Approval
+        - Transfer
+      eventHandlers:
+        - event: Approval(indexed address,indexed address,uint256)
+          handler: handleApproval
+        - event: Transfer(indexed address,indexed address,uint256)
+          handler: handleTransfer
+      file:
+        /: /ipfs/QmbkDNWFso28xYWXfrqSALP1iZGbNXtk4RzzJpyG5nu1Zh
+      kind: ethereum/events
+      language: wasm/assemblyscript
+    name: UToken
+    network: mainnet
+    source:
+      abi: UToken
+      address: '0xeA8F651A2d9cAEC5DeBdb917948aFD8853CA3628'
+      startBlock: 0
+indexerHints:
+  prune: auto
+schema:
+  file:
+    /: /ipfs/QmZv5PwfaCWqc8YBTsDTeWAy6tk7Z8BmBXuCbM2jfxogyJ
+specVersion: 1.3.0
+ì

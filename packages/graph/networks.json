@@ -1,0 +1,8 @@
+{
+  "mainnet": {
+    "UToken": {
+      "address": "0xeA8F651A2d9cAEC5DeBdb917948aFD8853CA3628",
+      "startBlock": 0
+    }
+  }
+}
