@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<div>页面已加载</div>
+<script>
+window.onload = function() {
+    fetch('http://localhost:3000/checkblockpoint/update', {
+        method: 'post',
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            chain_id: 0,
+            contract_address: '0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512',
+            last_checkpoint: 11,
+            event_name: 'Deposited'
+        })
+    }).then(response => response.json()) // 解析JSON格式的响应体
+.then(data => console.log('res===', data)) // 处理响应数据
+.catch(error => console.error('Error:', error)); // 捕获并处理错误
+    
+}
+</script>
+</body>
+</html>
