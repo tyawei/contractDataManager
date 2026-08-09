@@ -23,7 +23,7 @@ async function main() {
   await stablecoinVault.setTokenConfig(tokenAddress, true, minDepositAmount);
 
   console.log("授权 StablecoinVault 转走代币...");
-  const amount = ethers.parseUnits("90", decimals);
+  const amount = ethers.parseUnits("42.3", decimals);
   const approveTx = await token.approve(stablecoinVaultAddress, amount);
   await approveTx.wait();
 
