@@ -1,3 +1,5 @@
+import * as bcrypt from 'bcrypt'
+
 // 校验 Deposited 事件链上logs和数据库logs的差异
 export const diffDepositedChainAndHistoryData = (chainList: any[], historyList: any[]) => {
     const chainMap = new Map()
@@ -44,5 +46,23 @@ export const diffDepositedChainAndHistoryData = (chainList: any[], historyList: 
         missHistoryList, 
         extraHistoryList,
         missMatchList
+    }
+}
+
+export const passwordHandler = {
+
+    enBcrypt: async (password: string) => {
+        // 盐成本，生产通常建议 12
+        const SALTS = 12
+
+        const saltStr = await bcrypt.genSalt(SALTS)
+        
+        const pwdWithSalt = await bcrypt.hash(password, saltStr)
+
+        return pwdWithSalt
+    },
+
+    comparePwd: async (compareStr: string, bcryptedPwd: string) => {
+        return await bcrypt.compare(compareStr, bcryptedPwd)
     }
 }

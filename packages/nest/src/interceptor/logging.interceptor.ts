@@ -22,7 +22,7 @@ export class LoggingInterceptor implements NestInterceptor {
                 message: 'success'
             })),
             tap(data => {
-                this.logger.log(JSON.stringify({
+                this.logger.log(`\n${request.url}---------`+JSON.stringify({
                     userAgent,
                     request: {
                         method: request.method,

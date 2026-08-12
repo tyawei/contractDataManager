@@ -1,16 +1,22 @@
-import { Controller, Get, Res, } from "@nestjs/common";
+import { Controller, Get, Res, UseGuards, } from "@nestjs/common";
 import type { Response } from 'express'
 import { BlockchainService } from './blockchain.service'
+import { JwtAuthGuard } from "src/guards/jwtauth/jwtauth.guard";
+import { RoleGuard } from "src/guards/roles/role.guard";
+import { Roles } from "src/guards/roles/role.decorator";
+import { Role } from "src/guards/roles/role.enum";
 
 
-@Controller()
+@Controller('depositeds')
+@Roles(Role.Admin)
+@UseGuards(JwtAuthGuard, RoleGuard)
 export class BlockchainController {
 
     constructor(
         private readonly blockchainService: BlockchainService
     ) {}
 
-    @Get('/depositeds/getLogs')
+    @Get('getLogs')
     async getDepositedLogs(@Res() res: Response) {
         const results = await this.blockchainService.getDepositedLogsFromBlocks({startBlock: 0, endBlock: 20});
         console.log('results=====', results)

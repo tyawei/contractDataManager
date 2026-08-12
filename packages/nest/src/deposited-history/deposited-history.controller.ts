@@ -1,10 +1,16 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
 import { DepositedHistoryService } from './deposited-history.service';
 import { BlockchainService } from '../blockchain/blockchain.service'
 
 import { CreateDepositedHistoryDto } from './dto/create-deposited-history.dto';
 import { UpdateDepositedHistoryDto } from './dto/update-deposited-history.dto';
+import { Roles } from 'src/guards/roles/role.decorator';
+import { Role } from 'src/guards/roles/role.enum';
+import { JwtAuthGuard } from 'src/guards/jwtauth/jwtauth.guard';
+import { RoleGuard } from 'src/guards/roles/role.guard';
 
+@Roles(Role.Admin)
+@UseGuards(JwtAuthGuard, RoleGuard)
 @Controller('depositeds')
 export class DepositedHistoryController {
 
