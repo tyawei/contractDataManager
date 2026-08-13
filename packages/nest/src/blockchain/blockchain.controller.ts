@@ -18,7 +18,10 @@ export class BlockchainController {
 
     @Get('getLogs')
     async getDepositedLogs(@Res() res: Response) {
-        const results = await this.blockchainService.getDepositedLogsFromBlocks({startBlock: 0, endBlock: 20});
+        // 本地测试暂时写 0-20个区块
+        const results = await this.blockchainService.getDepositedLogsFromBlocks(
+            {startBlock: 0, endBlock: 20}
+        );
         console.log('results=====', results)
         res.json(results)
     }

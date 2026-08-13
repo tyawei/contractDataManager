@@ -7,6 +7,7 @@ import type { Request } from 'express'
 
 // 以下 request.user.roles 需要用户登录后，在拦截器上根据用户名或其他信息，
 // 在 request 对象上挂载： request.user.roles = [...]
+// 或者使用 Passport 认证库，继承 PassportStrategy ，实现 JwtStrategy 
 @Injectable()
 export class RoleGuard implements CanActivate {
 
