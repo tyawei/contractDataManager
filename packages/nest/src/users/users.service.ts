@@ -37,9 +37,13 @@ export class UsersService {
     return res
   }
 
-  // update(updateUserDto: UpdateUserDto) {
-
-  // }
+  async updateFreshTokenHash(userDto: Partial<CreateUserDto & {id: number}>) {
+    const { freshtokenhash, ...rest } = userDto
+    const res = await this.userRepository.update(
+      { ...rest }, {freshtokenhash}
+    )
+    return res;
+  }
 
 
 

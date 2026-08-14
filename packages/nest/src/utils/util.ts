@@ -1,4 +1,9 @@
+import { JwtService } from '@nestjs/jwt'
 import * as bcrypt from 'bcrypt'
+import dotEnv from 'dotenv'
+import { CreateUserDto } from 'src/users/dto/create-user.dto'
+
+dotEnv.config()
 
 // 校验 Deposited 事件链上logs和数据库logs的差异
 export const diffDepositedChainAndHistoryData = (chainList: any[], historyList: any[]) => {
@@ -64,5 +69,30 @@ export const passwordHandler = {
 
     comparePwd: async (compareStr: string, bcryptedPwd: string) => {
         return await bcrypt.compare(compareStr, bcryptedPwd)
+    }
+}
+
+export const jwtTokenHandler = {
+    JWT_SECRET: process.env.JWT_SECRET || '',
+    JWT_FRESH_SECRET: process.env.JWT_FRESH_SECRET || '',
+    ACCESS_TOKEN_EXPIRES: process.env.ACCESS_TOKEN_EXPIRES || '',
+    FRESH_TOKEN_EXPIRES: process.env.FRESH_TOKEN_EXPIRES || '',
+
+    getAccessToken: async (jwtService: JwtService, payload: {id: number, account: string, roles: string}) => {
+        return await jwtService.signAsync(payload, { 
+            secret: jwtTokenHandler.JWT_SECRET,
+            expiresIn: jwtTokenHandler.ACCESS_TOKEN_EXPIRES as `${number}M`
+        })
+    },
+
+    getFreshToken: async (jwtService: JwtService, id: number) => {
+        return await jwtService.signAsync({ id }, { 
+            secret: jwtTokenHandler.JWT_FRESH_SECRET,
+            expiresIn: jwtTokenHandler.FRESH_TOKEN_EXPIRES as `${number}D`
+        })
+    },
+
+    verifyFreshToken: (jwtService: JwtService, freshToken: string) => {
+        return jwtService.verify(freshToken, { secret: jwtTokenHandler.JWT_FRESH_SECRET })
     }
 }

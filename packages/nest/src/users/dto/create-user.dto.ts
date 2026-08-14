@@ -13,4 +13,7 @@ export class CreateUserDto {
     @IsString()
     @IsNotEmpty()
     roles: string;
+
+    @IsString()
+    freshtokenhash: string;
 }

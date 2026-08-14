@@ -18,4 +18,7 @@ export class User {
     @CreateDateColumn()
     update_at: Date;
 
+    @Column()
+    freshtokenhash: string;
+
 }
