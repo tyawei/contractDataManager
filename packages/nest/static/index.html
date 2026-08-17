@@ -7,8 +7,34 @@
 </head>
 <body>
 <div>页面已加载</div>
+<div>
+<button id="fresh">刷新freshToken</button>
+<button id="remove">清除freshToken</button>
+</div>
 <script>
 window.onload = function() {
+
+    let access_token = ''
+
+    const btn = document.querySelector('#remove')
+    btn.onclick = function() {
+        fetch('http://localhost:3000/removeFreshToken', {
+            method: 'post',
+        })
+    }
+
+    const btn1 = document.getElementById('fresh')
+    btn1.onclick = function() {
+        fetch('http://localhost:3000/freshToken', {
+            method: 'post',
+            headers: {
+                "withCredentials": true,
+                "Authorization": "Bearer "+access_token
+            },
+        })
+    }
+
+
     // 发起登录post请求，然后给 queryHistory 接口加上jwt、role 等守卫，验证功能可行性
     fetch('http://localhost:3000/signIn', {
         method: 'post',
@@ -21,19 +47,17 @@ window.onload = function() {
         })
     }).then(response => response.json()) // 解析JSON格式的响应体
 .then(data => {
-    if (data.code === 200) {
 
-    fetch('http://localhost:3000/depositeds/queryHistory', {
-        method: 'get',
-        headers: {
-            "Authorization": "Bearer "+data.data.access_token
-        },
-    }).then(response => response.json()) // 解析JSON格式的响应体
-.then(data => console.log('queryHistory======', data)) // 处理响应数据
-.catch(error => console.error('Error:', error)); // 捕获并处理错误
+    access_token = data.data.access_token
 
-}
-
+//     fetch('http://localhost:3000/depositeds/queryHistory', {
+//         method: 'get',
+//         headers: {
+//             "Authorization": "Bearer "+data.data.access_token
+//         },
+//     }).then(response => response.json()) // 解析JSON格式的响应体
+// .then(data => console.log('queryHistory======', data)) // 处理响应数据
+// .catch(error => console.error('Error:', error)); // 捕获并处理错误
 
 }) // 处理响应数据
 .catch(error => console.error('Error:', error)); // 捕获并处理错误

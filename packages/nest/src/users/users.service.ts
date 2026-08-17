@@ -37,10 +37,11 @@ export class UsersService {
     return res
   }
 
+  // 注意： update 的条件一定要能确定唯一用户（id），混入其他字段很可能找不到（password, update_at)
   async updateFreshTokenHash(userDto: Partial<CreateUserDto & {id: number}>) {
-    const { freshtokenhash, ...rest } = userDto
+    const { freshtokenhash, id, account } = userDto
     const res = await this.userRepository.update(
-      { ...rest }, {freshtokenhash}
+      { id }, {freshtokenhash}
     )
     return res;
   }

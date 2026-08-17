@@ -63,23 +63,48 @@ export class AuthService {
     //   secret: process.env.JWT_SECRET || ''
     // })
 
-    return this.setFreshTokenCookieAndUpdate({...payload, roles: user.roles}, res)
+    return await this.setFreshTokenCookieAndUpdate(payload, res)
   }
 
   async freshToken(req: Request, res: Response) {
     // const user = await this.usersService.findOne(id)
     // if (!user) throw new HttpException('the user does not exist', HttpStatus.UNAUTHORIZED)
 
+  console.log('req.cookies===', req.cookies)
+
     const freshtoken = req.cookies[this.FRESH_TOKEN] as string
+  console.log('freshtoken===', freshtoken)
     if (!freshtoken) throw new HttpException('freshToken does not exist', HttpStatus.INTERNAL_SERVER_ERROR)
 
     const payload = await jwtTokenHandler.verifyFreshToken(this.jwtService, freshtoken)
-    const {id, account, roles} = payload
+  console.log('payload===', payload)
 
-    if (payload && id && account && roles !== undefined) {
-      const result = await this.setFreshTokenCookieAndUpdate({id, account, roles}, res)
+    if (payload && payload.id) {
+      const user = await this.usersService.findOne(payload.id)
+      if (!user) throw new HttpException('user information does not exist', HttpStatus.UNAUTHORIZED)
 
+      const result = await this.setFreshTokenCookieAndUpdate({...user}, res)
+  console.log('result===', result)
       return result
+
+    } else {
+      throw new HttpException('user information is incomplete', HttpStatus.INTERNAL_SERVER_ERROR)
+    }
+  }
+
+  async removeFreshToken(req: Request, res: Response) {
+    console.log('remove_req.cookies===', req.cookies)
+    const freshToken = req.cookies[this.FRESH_TOKEN] as string
+
+    if (!freshToken) throw new HttpException('freshToken does not exist', HttpStatus.INTERNAL_SERVER_ERROR)
+
+    const payload = await jwtTokenHandler.verifyFreshToken(this.jwtService, freshToken)
+
+    if (payload && payload.id) {
+
+      res.clearCookie(this.FRESH_TOKEN)
+
+      return await this.usersService.updateFreshTokenHash({id: payload.id, freshtokenhash: ''})
 
     } else {
       throw new HttpException('user information is incomplete', HttpStatus.INTERNAL_SERVER_ERROR)
@@ -89,7 +114,7 @@ export class AuthService {
   async setFreshTokenCookieAndUpdate(user: PartialUser, res: Response): Promise<{access_token: string}> {
     const genRes = await this.generateTokens(user)
     if (!genRes) throw new HttpException('server internal error', HttpStatus.INTERNAL_SERVER_ERROR)
-    
+  console.log('genRes===', genRes)  
     // 通常 access_token 短期存在，而 freshtoken 长期
     const { freshtoken, access_token } = genRes
 
@@ -97,7 +122,7 @@ export class AuthService {
     salts = isNaN(Number(salts)) ? 12 : Number(salts)
 
     const freshtokenhash = await bcrypt.hash(freshtoken, salts)
-
+  console.log('freshtokenhash===', freshtokenhash, user)
     await this.usersService.updateFreshTokenHash({ ...user, freshtokenhash })
 
     res.cookie(this.FRESH_TOKEN, freshtoken, {
@@ -105,7 +130,8 @@ export class AuthService {
       secure: process.env.NODE_ENV === 'production', // 生产中用 https
       maxAge: 7 * 24 * 3600 * 1000,  // 过期时间 ms
       sameSite: 'strict',  // 防止 csrf 攻击，
-      path: '/auth/freshtoken'  // 刷新接口可获取cookie
+      path: '/'  // 刷新接口可获取cookie。
+      // 注意：这里如果指定url过于具体，除此之外其他端点无法修改/删除cookie
     })
 
     return { access_token }
